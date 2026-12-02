@@ -32,54 +32,67 @@
       margin: 0 0 10px 0;
       font-size: 1.25em;
     }
-    .hero {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     }
 
-        .bg-video {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            transform: translate(-50%, -50%);
-            object-fit: cover;
-            z-index: 1;
-        }
+    .video-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* Zorgt dat bezoekers niet op de video kunnen klikken */
+    z-index: 1;
+    }
 
-        .overlay {
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        z-index: 2;
-        }
+    .video-container iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw; /* 16:9 verhouding */
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    }
 
-        .content {
-        position: relative;
-        z-index: 3;
-        color: #fff;
-        text-align: center;
-        }
+    .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2;
+    }
+
+    .content {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+    text-align: center;
+    }
 
     </style>
 </head>
 <body>
     <section class="hero">
-        <video id="bg-video" class="bg-video" autoplay muted playsinline poster="achtergrond.jpg">
-            <source src="https://youtu.be/wCgekneysfM?si=rhpa_C3B6eBMlXeE" type="video/mp4" />
-        </video>
+        <div class="video-container">
+            <iframe 
+            src="https://youtu.be/wCgekneysfM?si=JsdJ_UB-KlTz7EE8" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+            </iframe>
+        </div>
         <div class="overlay"></div>
         <div class="content">
             <h1>Welkom op mijn site</h1>
-            <p>Meerdere video's spelen hier na elkaar af.</p>
+            <p>YouTube-video op de achtergrond.</p>
         </div>
     </section>
+
     <h1>Laatste nieuws: Klasactiviteit</h1>
     <div id="berichten-container">Berichten laden...</div>
 

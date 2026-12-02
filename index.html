@@ -1,69 +1,52 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Klasactiviteit Updates</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 0 20px;
-      background-color: #000000;
-      color: #ffffff;
-    }
-    h1 {
-      color: #ffffff;
-    }
-    .bericht {
-      background: rgb(0, 0, 0);
-      padding: 20px;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      border:2px, solid, #ffffff;
-      box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
-    }
-    .datum {
-      font-size: 0.85em;
-      color: #ffffff;
-      margin-bottom: 5px;
-    }
-    h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.25em;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasactiviteit Updates</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; background-color: #000000; color: #ffffff; }
+        h1 { color: #ffffff; }
+        .bericht { background: rgb(0, 0, 0); padding: 20px; margin-bottom: 15px; border-radius: 8px; border: 2px solid #ffffff; box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1); }
+        .datum { font-size: 0.85em; color: #ffffff; margin-bottom: 5px; }
+        h2 { margin: 0 0 10px 0; font-size: 1.25em; }
+    </style>
 </head>
 <body>
 
-  <h1>3NWA gaat naar Walibi!</h1>
-  <div id="berichten-container">Berichten laden...</div>
+    <h1>3NWA gaat naar Walibi!</h1>
+    <div id="berichten-container">Berichten laden...</div>
 
-  <script>
-    // Voeg een tijdstempel toe zodat browsers geen oude versie uit de cache laden
-    fetch('updates.json?t=' + new Date().getTime())
-      .then(response => response.json())
-      .then(data => {
-        const container = document.getElementById('berichten-container');
-        container.innerHTML = ''; // Maak de laadtekst leeg
+    <script>
+        // Voeg een tijdstempel toe zodat browsers geen oude versie uit de cache laden
+        fetch('updates.json?t=' + new Date().getTime())
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('berichten-container');
+                container.innerHTML = ''; // Maak de laadtekst leeg
 
-        data.forEach(item => {
-          const blok = document.createElement('div');
-          blok.className = 'bericht';
-          blok.innerHTML = `
-            <div class="datum">${item.datum}</div>
-            <h2>${item.titel}</h2>
-            <p>${item.tekst}</p>
-          `;
-          container.appendChild(blok);
-        });
-      })
-      .catch(error => {
-        document.getElementById('berichten-container').innerText = 'Kon de berichten niet laden.';
-        console.error(error);
-      });
-  </script>
+                data.forEach(item => {
+                    const blok = document.createElement('div');
+                    blok.className = 'bericht';
+
+                    // Zet elk item in de array 'tekst' om naar een eigen <p>-alinea
+                    const alineaHtml = Array.isArray(item.tekst) 
+                        ? item.tekst.map(alinea => `<p>${alinea}</p>`).join('') 
+                        : `<p>${item.tekst}</p>`;
+
+                    blok.innerHTML = `
+                        <div class="datum">${item.datum}</div>
+                        <h2>${item.titel}</h2>
+                        ${alineaHtml}
+                    `;
+                    container.appendChild(blok);
+                });
+            })
+            .catch(error => {
+                document.getElementById('berichten-container').innerText = 'Kon de berichten niet laden.';
+                console.error(error);
+            });
+    </script>
 
 </body>
 </html>

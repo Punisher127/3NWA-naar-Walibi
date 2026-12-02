@@ -70,7 +70,16 @@
     </style>
 </head>
 <body>
-
+    <section class="hero">
+        <video id="bg-video" class="bg-video" autoplay muted playsinline poster="achtergrond.jpg">
+            <source src="https://youtu.be/wCgekneysfM?si=rhpa_C3B6eBMlXeE" type="video/mp4" />
+        </video>
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Welkom op mijn site</h1>
+            <p>Meerdere video's spelen hier na elkaar af.</p>
+        </div>
+    </section>
     <h1>Laatste nieuws: Klasactiviteit</h1>
     <div id="berichten-container">Berichten laden...</div>
 
@@ -98,16 +107,6 @@
         console.error(error);
       });
     </script>
-    <section class="hero">
-        <video id="bg-video" class="bg-video" autoplay muted playsinline poster="achtergrond.jpg">
-            <source src="https://youtu.be/wCgekneysfM?si=rhpa_C3B6eBMlXeE" type="video/mp4" />
-        </video>
-        <div class="overlay"></div>
-        <div class="content">
-            <h1>Welkom op mijn site</h1>
-            <p>Meerdere video's spelen hier na elkaar af.</p>
-        </div>
-    </section>
     <script>
         const videoElement = document.getElementById('bg-video');
         const playlist = [

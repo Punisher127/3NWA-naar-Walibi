@@ -1,4 +1,5 @@
 {
+
   "name": "3NWA naar Walibi",
   "short_name": "3NWA-uitstap",
   "icons": [
@@ -8,6 +9,6 @@
       "type": "image/png"
     }
   ],
-  "start_url": "/",
+  "start_url": "/3NWA-naar-Walibi/",
   "display": "standalone"
 }

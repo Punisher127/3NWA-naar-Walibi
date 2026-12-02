@@ -23,24 +23,46 @@
     <div id="berichten-container">Berichten laden...</div>
 
     <script>
-        // Voeg een tijdstempel toe zodat browsers geen oude versie uit de cache laden
         fetch('updates.json?t=' + new Date().getTime())
             .then(response => response.json())
             .then(data => {
                 const container = document.getElementById('berichten-container');
-                container.innerHTML = ''; // Maak de laadtekst leeg
+                container.innerHTML = '';
 
-                data.forEach(item => {
+                // Huidige tijd ophalen en afronden op de minuut (seconden & ms op 0)
+                const nu = new Date();
+                nu.setSeconds(0, 0);
+
+                // Filter alleen de berichten waarvan de datum/tijd al is gepasseerd
+                const gepasseerdeBerichten = data.filter(item => {
+                    const berichtDatum = new Date(item.datum);
+                    berichtDatum.setSeconds(0, 0);
+                    return berichtDatum <= nu;
+                });
+
+                if (gepasseerdeBerichten.length === 0) {
+                    container.innerText = 'Nog geen updates beschikbaar.';
+                    return;
+                }
+
+                gepasseerdeBerichten.forEach(item => {
                     const blok = document.createElement('div');
                     blok.className = 'bericht';
+                    
+                    // Formatteer de datum netjes voor weergave (bijv. "15-05-2026 09:30")
+                    const d = new Date(item.datum);
+                    const mooieDatum = d.toLocaleDateString('nl-BE', { 
+                        day: '2-digit', month: '2-digit', year: 'numeric' 
+                    }) + ' om ' + d.toLocaleTimeString('nl-BE', { 
+                        hour: '2-digit', minute: '2-digit' 
+                    });
 
-                    // Zet elk item in de array 'tekst' om naar een eigen <p>-alinea
                     const alineaHtml = Array.isArray(item.tekst) 
-                        ? item.tekst.map(alinea => `<p>${alinea}</p>`).join('') 
+                        ? item.tekst.map(alinea => `<p>${alinea}</p>`).join('')
                         : `<p>${item.tekst}</p>`;
-
+                    
                     blok.innerHTML = `
-                        <div class="datum">${item.datum}</div>
+                        <div class="datum">${mooieDatum}</div>
                         <h2>${item.titel}</h2>
                         ${alineaHtml}
                     `;
@@ -52,6 +74,7 @@
                 console.error(error);
             });
     </script>
+
 
 </body>
 </html>
